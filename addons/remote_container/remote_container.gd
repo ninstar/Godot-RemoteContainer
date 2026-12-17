@@ -12,9 +12,8 @@ class_name RemoteContainer extends Container
 ## position (in global or local coordinates), rotation, scale, pivot offset,
 ## minimum and/or maximum size.[br][br]
 ## It can use values from the base transform of the RemoteContainer,
-## the custom offset transform or both. The input and output order of the
-## values can be changed as well (transform to custom offset,
-## custom offset to transform, etc...).
+## the offset transform, or both. The input and output order of the values
+## can be changed as well: transform to offset, offset to transform, etc...
 
 
 enum TransformMode {
