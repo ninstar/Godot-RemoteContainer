@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="RemoteContainer"
-config/description="RemoteContainer pushes its own transform to another Control derived node in the scene."
+config/description="RemoteContainer pushes its own transform and/or offset transform to another Control derived node in the scene."
 config/tags=PackedStringArray("addon")
 run/main_scene="res://examples/remote_container/scene.tscn"
 config/features=PackedStringArray("4.8")

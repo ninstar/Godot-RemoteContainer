@@ -5,17 +5,22 @@
 [ext_resource type="Script" uid="uid://bbbqycpc0gidw" path="res://addons/remote_container/remote_container.gd" id="1_pgkge"]
 [ext_resource type="Texture2D" uid="uid://h0go5734828s" path="res://examples/remote_container/target.svg" id="4_bocwq"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qc87r"]
-content_margin_left = 16.0
-content_margin_top = 4.0
-content_margin_right = 16.0
-content_margin_bottom = 4.0
-bg_color = Color(0, 0, 0, 0.501961)
-
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_u7foq"]
-color = Color(0, 0, 0, 0.501961)
-thickness = 4
-vertical = true
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_435cc"]
+bg_color = Color(0, 0, 0, 0.1254902)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 0.2509804)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 4
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
 
 [sub_resource type="Animation" id="Animation_0nnym"]
 length = 0.001
@@ -152,14 +157,43 @@ _data = {
 &"default": SubResource("Animation_potud")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mjgp4"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquov"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.5568628, 0.9372549, 0.5921569, 1)
+border_width_left = 16
+border_width_top = 56
+border_width_right = 16
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 0.501961)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3e3el"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(0.37254903, 0.5882353, 0.83137256, 1)
+border_width_left = 16
+border_width_top = 56
+border_width_right = 16
+border_width_bottom = 8
+border_color = Color(0, 0, 0, 0.501961)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_u7foq"]
+color = Color(0, 0, 0, 0.501961)
+thickness = 4
+vertical = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ii2ed"]
 bg_color = Color(0, 0, 0, 0.501961)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 expand_margin_left = 8.0
-expand_margin_top = 8.0
+expand_margin_top = 32.0
 expand_margin_right = 8.0
 expand_margin_bottom = 8.0
 
@@ -172,55 +206,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cmmrs")
 metadata/_edit_lock_ = true
-
-[node name="Background" type="Control" parent="." unique_id=234723954]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Box" type="HBoxContainer" parent="Background" unique_id=1757205871]
-custom_minimum_size = Vector2(0, 64)
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -67.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-
-[node name="L" type="Label" parent="Background/Box" unique_id=856558268]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_qc87r")
-text = "RemoteContainer"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="R" type="Label" parent="Background/Box" unique_id=209845907]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_qc87r")
-text = "Target"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Separator" type="VSeparator" parent="Background" unique_id=1392922608]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/separator = SubResource("StyleBoxLine_u7foq")
 
 [node name="Sections" type="Control" parent="." unique_id=750281149]
 layout_mode = 1
@@ -237,6 +222,22 @@ anchor_top = 0.5
 anchor_right = 0.25
 anchor_bottom = 0.5
 
+[node name="Origin" type="Panel" parent="Sections/L" unique_id=681271120]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_435cc")
+
 [node name="RemoteContainer" type="Container" parent="Sections/L" unique_id=2115403493]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 128)
@@ -252,6 +253,7 @@ offset_right = 64.0
 offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 script = ExtResource("1_pgkge")
 remote_path = NodePath("../../R/TextureRect")
 use_global_coordinates = false
@@ -274,6 +276,22 @@ anchor_top = 0.5
 anchor_right = 0.75
 anchor_bottom = 0.5
 
+[node name="Origin" type="Panel" parent="Sections/R" unique_id=499436207]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_435cc")
+
 [node name="TextureRect" type="TextureRect" parent="Sections/R" unique_id=986741713]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 1
@@ -288,28 +306,121 @@ offset_right = 64.0
 offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 texture = ExtResource("4_bocwq")
 expand_mode = 1
 
-[node name="Options" type="PanelContainer" parent="." unique_id=1603768408]
+[node name="Foreground" type="Control" parent="." unique_id=234723954]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = -20.0
-offset_right = 22.0
-offset_bottom = 20.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mjgp4")
+
+[node name="Box" type="HBoxContainer" parent="Foreground" unique_id=1757205871]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -67.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="L" type="Label" parent="Foreground/Box" unique_id=856558268]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquov")
+text = "RemoteContainer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="R" type="Label" parent="Foreground/Box" unique_id=209845907]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_3e3el")
+text = "Remote Node"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Separator" type="VSeparator" parent="Foreground" unique_id=1392922608]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_u7foq")
+
+[node name="Options" type="Window" parent="." unique_id=2089843270]
+transparent_bg = true
+oversampling_override = 1.0
+title = "Options"
+initial_position = 2
+size = Vector2i(229, 354)
+wrap_controls = true
+unresizable = true
+minimize_disabled = true
+maximize_disabled = true
+theme_override_styles/embedded_border = SubResource("StyleBoxFlat_ii2ed")
+theme_override_styles/embedded_unfocused_border = SubResource("StyleBoxFlat_ii2ed")
 
 [node name="Box" type="VBoxContainer" parent="Options" unique_id=1726697131]
+offset_right = 227.0
+offset_bottom = 303.0
+
+[node name="InOut" type="Label" parent="Options/Box" unique_id=195595336]
+layout_mode = 2
+text = "Transform Mode"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TransformMode" type="OptionButton" parent="Options/Box" unique_id=1274733013]
+layout_mode = 2
+tooltip_text = "The transform input from the RemoteContainer
+and output to the remote node.
+
+• 	Transform to Transform: Sets the remote node's transform
+	to be the same as thas of the RemoteContainer.
+•  Tranform to Offset: Sets the remote node's offset transform
+	to be the same as that of the RemoteContainer's transform.
+•  Offset to Transform: Sets the remote node's transform to be
+	the same as that of the RemoteContainer's offset transform.
+•  Offset to Offset: Sets the remote node's offfset transform
+	to be the same as that of the RemoteContainer.
+•  One to One: Set both the transform and offfset transform
+	of the remote node to be the same as that of the RemoteContainer."
+selected = 0
+item_count = 5
+popup/item_0/text = "Transform to Transform"
+popup/item_0/id = 0
+popup/item_1/text = "Transform to Offset"
+popup/item_1/id = 1
+popup/item_2/text = "Offset to Transform"
+popup/item_2/id = 2
+popup/item_3/text = "Offset to Offset"
+popup/item_3/id = 3
+popup/item_4/text = "One to One"
+popup/item_4/id = 4
+
+[node name="HSeparator" type="HSeparator" parent="Options/Box" unique_id=836115620]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Options/Box" unique_id=1230969307]
+[node name="GlobalCoordinates" type="CheckButton" parent="Options/Box" unique_id=48198647]
+layout_mode = 2
+text = "Use Global Coordinates"
+
+[node name="HSeparator2" type="HSeparator" parent="Options/Box" unique_id=1586841115]
+layout_mode = 2
+
+[node name="Update" type="Label" parent="Options/Box" unique_id=1255934264]
 layout_mode = 2
 text = "Update"
 horizontal_alignment = 1
@@ -335,6 +446,13 @@ text = "Scale"
 layout_mode = 2
 text = "Pivot Offset"
 
-[node name="GlobalCoordinates" type="CheckBox" parent="Options/Box" unique_id=864025748]
+[node name="HSeparator3" type="HSeparator" parent="Options/Box" unique_id=116730286]
 layout_mode = 2
-text = "Global coordinates"
+
+[node name="Reset" type="Button" parent="Options/Box" unique_id=178181568]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+text = "Reset"
+
+[connection signal="close_requested" from="Options" to="." method="_on_options_close_requested"]
+[connection signal="pressed" from="Options/Box/Reset" to="." method="_on_reset_pressed"]
