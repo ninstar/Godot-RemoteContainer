@@ -15,7 +15,7 @@ config/description="RemoteContainer pushes its own transform and/or offset trans
 config/tags=PackedStringArray("addon")
 run/main_scene="res://examples/remote_container/scene.tscn"
 config/features=PackedStringArray("4.8")
-config/icon="res://examples/remote_container/source.svg"
+config/icon="uid://dqoj5j1y7fcrj"
 
 [editor_plugins]
 
